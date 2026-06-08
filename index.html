@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayan!❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#fff0f5);
+    text-align:center;
+    min-height:100vh;
+}
+
+.container{
+    padding:40px 20px;
+}
+
+.card{
+    background:white;
+    max-width:800px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.hidden{
+    display:none;
+}
+
+input{
+    padding:12px;
+    width:250px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    background:#ff5c8a;
+    color:white;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+.letter{
+    line-height:1.8;
+    background:#fff7fa;
+    padding:20px;
+    border-radius:15px;
+}
+
+.hearts{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+.heart{
+    width:100px;
+    height:100px;
+    background:#ff5c8a;
+    color:white;
+    font-size:40px;
+    border:none;
+    cursor:pointer;
+    border-radius:20px;
+    transition:0.3s;
+}
+
+.heart:hover{
+    transform:scale(1.1);
+}
+
+.message{
+    margin-top:20px;
+    font-size:18px;
+    color:#ff4d79;
+}
+
+.song-card{
+    background:#fff7fa;
+    padding:20px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+.final{
+    font-size:22px;
+    line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PASSWORD -->
+<div class="card" id="login">
+<h1>🔒 Private Gift</h1>
+<p>Enter Password ❤️</p>
+
+<input type="password" id="pass">
+
+<br>
+
+<button onclick="checkPass()">Unlock</button>
+
+<p id="error" style="color:red;"></p>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="card hidden" id="main">
+
+<h1>❤️ Happy 2 yearss ❤️</h1>
+
+<div class="letter">
+
+<h2>💌 To My Jaan</h2>
+
+<p>
+THANKYOU FOR EVERYTHING MERI JAAN ❤️
+
+JAISE TU MERI CARE KRTAA HAI THANKYOU FOR THAT.
+
+I AM WITH YOU ALWAYSS AND NO MATTER WHAT
+I WILL BE YOUR BIGGEST CHEERLEADER.
+
+I LOVE YOU ❤️
+</p>
+
+</div>
+
+<button onclick="showSurprise()">
+Open Surprise 🎁
+</button>
+
+</div>
+
+<!-- HEARTS PAGE -->
+<div class="card hidden" id="surprise">
+
+<h2>❤️ Open All Hearts ❤️</h2>
+
+<div class="hearts">
+
+<button class="heart" onclick="openHeart(this,'Thank you for always listening ❤️')">❤️</button>
+
+<button class="heart" onclick="openHeart(this,'Thank you for making me smile ❤️')">❤️</button>
+
+<button class="heart" onclick="openHeart(this,'Thank you for being my safe place ❤️')">❤️</button>
+
+<button class="heart" onclick="openHeart(this,'Thank you for supporting me ❤️')">❤️</button>
+
+<button class="heart" onclick="openHeart(this,'Thank you for staying ❤️')">❤️</button>
+
+</div>
+
+<div class="message" id="heartMessage"></div>
+
+<button id="continueBtn" class="hidden" onclick="showSong()">
+Continue ➜
+</button>
+
+</div>
+
+<!-- SONG PAGE -->
+<div class="card hidden" id="song">
+
+<h2>🎵 A Song For You</h2>
+
+<div class="song-card">
+
+<h3>Lae Dooba ❤️</h3>
+
+<p>
+This song will always remind me of you.
+</p>
+
+<a href="https://youtu.be/VVUBal5nmiU?si=V1DzplGs4F9uVxAb" target="_blank">
+🎶 Listen To This Song
+</a>
+
+</div>
+
+<br>
+
+<button onclick="showFinal()">
+Next ❤️
+</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+<div class="card hidden" id="finalPage">
+
+<div class="final">
+
+<h1>❤️ Happy 2 years Meri Jaan ❤️</h1>
+
+<p>
+No matter where life takes us,
+
+I hope you always remember
+
+how loved and appreciated you are.
+
+Thank you for being you. ❤️
+
+And remember...
+
+I will always be your biggest cheerleader. 🌸
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let opened = 0;
+
+function checkPass(){
+
+let pass = document.getElementById("pass").value;
+
+if(pass === "180624"){
+
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+
+}else{
+
+document.getElementById("error").innerHTML="Wrong Password ❤️";
+
+}
+
+}
+
+function showSurprise(){
+
+document.getElementById("main").classList.add("hidden");
+document.getElementById("surprise").classList.remove("hidden");
+
+}
+
+function openHeart(btn,msg){
+
+btn.style.visibility="hidden";
+
+document.getElementById("heartMessage").innerHTML=msg;
+
+opened++;
+
+if(opened===5){
+
+document.getElementById("continueBtn").classList.remove("hidden");
+
+}
+
+}
+
+function showSong(){
+
+document.getElementById("surprise").classList.add("hidden");
+document.getElementById("song").classList.remove("hidden");
+
+}
+
+function showFinal(){
+
+document.getElementById("song").classList.add("hidden");
+document.getElementById("finalPage").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
